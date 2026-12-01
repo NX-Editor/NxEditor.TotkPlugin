@@ -9,8 +9,21 @@ namespace NxEditor.TotkPlugin;
 
 public partial class TotkConfig : ConfigModule<TotkConfig>
 {
+    private static readonly string _portableFolderPath = Path.Combine(AppContext.BaseDirectory, ".portable");
+    
     [JsonIgnore]
     public override string Name { get; } = "totk";
+
+    [JsonIgnore]
+    public override string LocalPath {
+        get {
+            if (Directory.Exists(_portableFolderPath)) {
+                return Path.Combine(_portableFolderPath, nameof(TotkPlugin), "Config.json");
+            }
+            
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Name, "Config.json");
+        }
+    }
 
     [ObservableProperty]
     [property: Config(
